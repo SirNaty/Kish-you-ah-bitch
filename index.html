@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kish</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top, #111, #000);
+      color: #fff;
+      font-family: 'Arial Black', Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      z-index: 10;
+      text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+      padding: 1rem;
+    }
+
+    .finger {
+      position: fixed;
+      top: -50px;
+      font-size: 2rem;
+      animation-name: fall;
+      animation-timing-function: linear;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-60px) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.9;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Kish you ah bitch</h1>
+
+  <script>
+    const emoji = "🖕";
+
+    function createFinger() {
+      const finger = document.createElement("div");
+      finger.classList.add("finger");
+      finger.textContent = emoji;
+
+      finger.style.left = Math.random() * 100 + "vw";
+      finger.style.animationDuration = (2 + Math.random() * 3) + "s";
+      finger.style.fontSize = (1.5 + Math.random() * 2) + "rem";
+
+      document.body.appendChild(finger);
+
+      setTimeout(() => {
+        finger.remove();
+      }, 6000);
+    }
+
+    // continuous rain
+    setInterval(createFinger, 150);
+  </script>
+
+</body>
+</html>
